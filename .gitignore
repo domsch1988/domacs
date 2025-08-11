@@ -1,0 +1,13 @@
+#*#
+*~
+auto-save-list/
+.cache/
+elpaca/
+eln-cache/
+history
+org-roam.db
+places
+projects
+recentf
+transient/
+tree-sitter/
