@@ -88,9 +88,8 @@
   (blink-cursor-mode -1)
 	(recentf-mode 1)
 	(delete-selection-mode 1)
-	(global-tab-line-mode 1)
 	(cua-selection-mode 1)
-	(load-theme 'modus-operandi)
+	(load-theme 'modus-vivendi-tinted)
   :custom
   (native-comp-async-report-warnings-errors nil)
   (show-trailing-whitespace t)
@@ -101,8 +100,8 @@
   (visible-bell t)
   (tab-width 2)
   :custom-face
-  (default ((t (:family "JetBrainsMono Nerd Font" :height 110))))
-  (variable-pitch ((t (:family "Inter Variable" :height 110))))
+  (default ((t (:family "CommitMono Nerd Font" :height 120))))
+  (variable-pitch ((t (:family "Inter Variable" :height 120))))
   :hook
   (before-save . delete-trailing-whitespace)
 	(prog-mode . hl-line-mode)
@@ -189,6 +188,30 @@
   :config
   (which-key-posframe-mode))
 
+(use-package doom-modeline
+	:custom
+	(doom-modeline-buffer-file-name-style 'auto)
+	:init
+	(doom-modeline-mode 1))
+
+(use-package all-the-icons)
+
+(use-package centaur-tabs
+	:config
+	(centaur-tabs-group-by-projectile-project)
+	(centaur-tabs-change-fonts "Inter Variable" 120)
+	:init
+		(centaur-tabs-mode t)
+  :custom
+	(centaur-tabs-style "bar")
+	(centaur-tabs-set-icons t)
+	(centaur-tabs-icon-type 'all-the-icons)
+	(centaur-tabs-set-modified-marker t)
+(centaur-tabs-height 40)
+  :bind
+  ("M-H" . centaur-tabs-backward)
+  ("M-L" . centaur-tabs-forward))
+
 (use-package vertico
   :defer t
   :custom
@@ -264,9 +287,6 @@
      (magit-insert-untracked-files . show)
      (magit-commit-section . show)
      (magit-unpushed-section . show)))
-  :custom-face
-  (magit-header-line ((t (:family "Inter Variable" :weight bold :height 150))))
-  (magit-section-heading ((t (:family "Inter Variable" :weight bold :height 150))))
   :bind
   ("C-c g g" . magit-status)
   )
@@ -562,3 +582,15 @@
 (add-hook 'yaml-ts-mode-hook #'enable-mattern)
 (add-hook 'before-save-hook #'mattern-update)
 (global-set-key (kbd "C-c m u") #'mattern-update)
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages '(ef-themes gruvbox-theme)))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )

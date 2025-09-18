@@ -1,8 +1,9 @@
-#*#
+\#*
 *~
 auto-save-list/
 .cache/
 elpaca/
+elpa/
 eln-cache/
 history
 org-roam.db
