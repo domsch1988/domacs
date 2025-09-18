@@ -337,7 +337,7 @@
   :defer t
   :custom
   (org-roam-db-autosync-mode t)
-  (org-roam-directory "~/Dokumente/notes/01_Roam"))
+  (org-roam-directory "~/Dokumente/notes/Roam"))
 
 (use-package org-ql)
 
